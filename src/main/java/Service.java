@@ -112,4 +112,15 @@ public class Service {
     students.sort(comparator);
     return students;
   }
+
+  public ArrayList<Student> filterStudentsByAge(int minAge, int maxAge) throws IOException {
+    ArrayList<Student> filtered = new ArrayList<>();
+    for (Student current : this.getStudents()) {
+      int age = current.GetAge();
+      if (age >= minAge && age <= maxAge) {
+        filtered.add(current);
+      }
+    }
+    return filtered;
+  }
 }

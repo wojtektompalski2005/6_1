@@ -23,6 +23,7 @@ class Main {
         System.out.println("4 - Usuń studenta");
         System.out.println("5 - Zaktualizuj dane studenta");
         System.out.println("6 - Wyświetl posortowaną listę studentów");
+        System.out.println("7 - Filtruj studentów");
         System.out.println("0 - Wyjdź");
 
         int option = readInt(scanner, "Twój wybór: ");
@@ -92,6 +93,26 @@ class Main {
               System.out.println("Brak studentów w bazie.");
             } else {
               for (Student current : sortedStudents) {
+                System.out.println(current.ToString());
+              }
+            }
+            break;
+          case 7:
+            int minAge = readAge(scanner, "Podaj minimalny wiek (16-100):");
+            int maxAge;
+            while (true) {
+              maxAge = readAge(scanner, "Podaj maksymalny wiek (16-100):");
+              if (maxAge >= minAge) {
+                break;
+              }
+              System.out.println("Błąd: maksymalny wiek nie może być mniejszy od minimalnego.");
+            }
+            ArrayList<Student> filteredStudents = s.filterStudentsByAge(minAge, maxAge);
+            if (filteredStudents.isEmpty()) {
+              System.out.println("Brak studentów w podanym przedziale wiekowym.");
+            } else {
+              System.out.println("Studenci w wieku od " + minAge + " do " + maxAge + " lat:");
+              for (Student current : filteredStudents) {
                 System.out.println(current.ToString());
               }
             }
