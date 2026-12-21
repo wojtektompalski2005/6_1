@@ -5,14 +5,19 @@ import java.io.BufferedWriter;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+
 public class Service {
 
-  public void addStudent(Student student) throws IOException {
+  public boolean addStudent(Student student) throws IOException {
+    if (findStudentByAlbumNumber(student.GetAlbumNumber()) != null) {
+      return false;
+    }
     var f = new FileWriter("db.txt", true);
     var b = new BufferedWriter(f);
     b.append(student.ToString());
     b.newLine();
     b.close();
+    return true;
   }
 
   public Collection<Student> getStudents() throws IOException {
@@ -22,26 +27,29 @@ public class Service {
     String line = "";
     while (true) {
       line = reader.readLine();
-      if(line == null)
+      if (line == null)
         break;
+      if (line.trim().isEmpty())
+        continue;
       ret.add(Student.Parse(line));
     }
     reader.close();
     return ret;
   }
 
-  public Student findStudentByName(String name) throws IOException {
-  var students = this.getStudents();
-  for (Student current : students) {
-    if (current.GetName().equals(name)) {
-      return current;
-    }
-  }
-  return null;
-}
-public boolean deleteStudent(String name, String lastName) throws IOException {
+  public Student findStudentByAlbumNumber(int albumNumber) throws IOException {
     var students = this.getStudents();
-    boolean removed = students.removeIf(s -> s.GetName().equals(name) && s.GetLastName().equals(lastName));
+    for (Student current : students) {
+      if (current.GetAlbumNumber() == albumNumber) {
+        return current;
+      }
+    }
+    return null;
+  }
+
+  public boolean deleteStudent(int albumNumber) throws IOException {
+    var students = this.getStudents();
+    boolean removed = students.removeIf(s -> s.GetAlbumNumber() == albumNumber);
 
     if (removed) {
       var f = new FileWriter("db.txt", false);
@@ -54,12 +62,13 @@ public boolean deleteStudent(String name, String lastName) throws IOException {
     }
     return removed;
   }
-  public boolean updateStudentAge(String name, String lastName, int newAge) throws IOException {
+
+  public boolean updateStudentAge(int albumNumber, int newAge) throws IOException {
     var students = this.getStudents();
     boolean updated = false;
 
     for (Student s : students) {
-      if (s.GetName().equals(name) && s.GetLastName().equals(lastName)) {
+      if (s.GetAlbumNumber() == albumNumber) {
         s.SetAge(newAge);
         updated = true;
       }
