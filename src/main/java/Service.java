@@ -1,5 +1,6 @@
 import java.util.Collection;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.FileReader;
@@ -84,5 +85,31 @@ public class Service {
       b.close();
     }
     return updated;
+  }
+
+  public ArrayList<Student> getSortedStudents(int sortOption) throws IOException {
+    ArrayList<Student> students = new ArrayList<>(this.getStudents());
+    Comparator<Student> comparator;
+
+    switch (sortOption) {
+      case 1:
+        comparator = Comparator.comparing(Student::GetName, String.CASE_INSENSITIVE_ORDER)
+            .thenComparing(Student::GetLastName, String.CASE_INSENSITIVE_ORDER);
+        break;
+      case 2:
+        comparator = Comparator.comparingInt(Student::GetAge);
+        break;
+      case 3:
+        comparator = Comparator.comparingInt(Student::GetAge).reversed();
+        break;
+      case 4:
+        comparator = Comparator.comparingInt(Student::GetAlbumNumber);
+        break;
+      default:
+        return null;
+    }
+
+    students.sort(comparator);
+    return students;
   }
 }

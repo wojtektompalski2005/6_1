@@ -3,6 +3,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.time.format.ResolverStyle;
+import java.util.ArrayList;
 import java.util.Scanner;
 
 class Main {
@@ -21,6 +22,7 @@ class Main {
         System.out.println("3 - Znajdź studenta po numerze albumu");
         System.out.println("4 - Usuń studenta");
         System.out.println("5 - Zaktualizuj dane studenta");
+        System.out.println("6 - Wyświetl posortowaną listę studentów");
         System.out.println("0 - Wyjdź");
 
         int option = readInt(scanner, "Twój wybór: ");
@@ -73,6 +75,25 @@ class Main {
               System.out.println("Wiek studenta został zaktualizowany.");
             } else {
               System.out.println("Nie udało się zaktualizować wieku.");
+            }
+            break;
+          case 6:
+            System.out.println("\nWybierz kryterium sortowania:");
+            System.out.println("1 - Alfabetycznie według imienia i nazwiska");
+            System.out.println("2 - Według wieku (rosnąco)");
+            System.out.println("3 - Według wieku (malejąco)");
+            System.out.println("4 - Według numeru albumu");
+            int sortOption = readInt(scanner, "Twój wybór: ");
+
+            ArrayList<Student> sortedStudents = s.getSortedStudents(sortOption);
+            if (sortedStudents == null) {
+              System.out.println("Nieznane kryterium sortowania.");
+            } else if (sortedStudents.isEmpty()) {
+              System.out.println("Brak studentów w bazie.");
+            } else {
+              for (Student current : sortedStudents) {
+                System.out.println(current.ToString());
+              }
             }
             break;
           case 0:
