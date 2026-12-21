@@ -24,6 +24,7 @@ class Main {
         System.out.println("5 - Zaktualizuj dane studenta");
         System.out.println("6 - Wyświetl posortowaną listę studentów");
         System.out.println("7 - Filtruj studentów");
+        System.out.println("8 - Generuj raport");
         System.out.println("0 - Wyjdź");
 
         int option = readInt(scanner, "Twój wybór: ");
@@ -116,6 +117,11 @@ class Main {
                 System.out.println(current.ToString());
               }
             }
+            break;
+          case 8:
+            String report = s.generateReport();
+            System.out.println(report);
+            System.out.println("Raport został zapisany do pliku report.txt.");
             break;
           case 0:
             System.out.println("Koniec programu.");

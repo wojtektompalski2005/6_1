@@ -1,6 +1,7 @@
 import java.util.Collection;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.Locale;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.FileReader;
@@ -122,5 +123,57 @@ public class Service {
       }
     }
     return filtered;
+  }
+
+  public String generateReport() throws IOException {
+    ArrayList<Student> students = new ArrayList<>(this.getStudents());
+    StringBuilder report = new StringBuilder();
+
+    report.append("=== RAPORT STUDENTÓW ===\n");
+
+    if (students.isEmpty()) {
+      report.append("Baza studentów jest pusta. Brak danych do wygenerowania statystyk.\n");
+    } else {
+      int total = students.size();
+      int sumAge = 0;
+      int minAge = students.get(0).GetAge();
+      int maxAge = students.get(0).GetAge();
+      int under25 = 0;
+
+      for (Student s : students) {
+        int age = s.GetAge();
+        sumAge += age;
+        if (age < minAge) minAge = age;
+        if (age > maxAge) maxAge = age;
+        if (age < 25) under25++;
+      }
+
+      double avgAge = (double) sumAge / total;
+
+      report.append("Liczba wszystkich studentów: ").append(total).append("\n");
+      report.append(String.format(Locale.US, "Średni wiek studentów: %.2f\n", avgAge));
+      report.append("Liczba studentów w wieku poniżej 25 lat: ").append(under25).append("\n");
+
+      report.append("Najmłodszy student / studenci (wiek ").append(minAge).append("):\n");
+      for (Student s : students) {
+        if (s.GetAge() == minAge) {
+          report.append("  - ").append(s.ToString()).append("\n");
+        }
+      }
+
+      report.append("Najstarszy student / studenci (wiek ").append(maxAge).append("):\n");
+      for (Student s : students) {
+        if (s.GetAge() == maxAge) {
+          report.append("  - ").append(s.ToString()).append("\n");
+        }
+      }
+    }
+
+    var f = new FileWriter("report.txt", false);
+    var b = new BufferedWriter(f);
+    b.write(report.toString());
+    b.close();
+
+    return report.toString();
   }
 }

@@ -1,0 +1,8 @@
+=== RAPORT STUDENTÓW ===
+Liczba wszystkich studentów: 3
+Średni wiek studentów: 20.33
+Liczba studentów w wieku poniżej 25 lat: 3
+Najmłodszy student / studenci (wiek 16):
+  - adam nowak 16 12456 2012-11-05
+Najstarszy student / studenci (wiek 23):
+  - Wojciech Tompalski 23 1245 12-34-1255
